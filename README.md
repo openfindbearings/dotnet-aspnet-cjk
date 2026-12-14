@@ -1,4 +1,4 @@
-# dotnet-aspnet-cjk
+﻿# dotnet-aspnet-cjk
 
 ASP.NET Core 10 运行时 + 中文字体（Noto Sans CJK）的基础镜像，供 OpenFindBearings / BearingBang 的 Api 服务渲染中文分享海报使用（SkiaSharp + fontconfig + freetype）。
 
@@ -13,14 +13,14 @@ Api 容器需要 CJK 字体与 fontconfig / freetype 才能让 SkiaSharp 正常�
 ## 镜像
 
 ```
-ghcr.io/openfindbearings/dotnet-aspnet-cjk:10.0-r1
+ghcr.io/openfindbearings/dotnet-aspnet-cjk:10.0
 ```
 
 tag 规则：
 
-- `10.0-rN`：对应 .NET 10 运行时，`rN` 为基础镜像的修订号
+- `10.0`：对应 .NET 10 运行时，日常引用就用它
 - **不要覆盖已发布的 tag**。节点 `imagePullPolicy=IfNotPresent` 不会重新拉取同名 tag，覆盖了也不生效
-- 升级 .NET 大版本或更换字体时，构建新 tag（如 `11.0-r1`），再改业务仓 Dockerfile 里的 `FROM`
+- 升级 .NET 大版本或更换字体时，构建新 tag（如 `10.0.1`、`11.0`），再改业务仓 Dockerfile 里的 `FROM`
 
 ## 构建
 
@@ -31,7 +31,7 @@ tag 规则：
 业务仓的 Dockerfile：
 
 ```dockerfile
-FROM ghcr.io/openfindbearings/dotnet-aspnet-cjk:10.0-r1 AS base
+FROM ghcr.io/openfindbearings/dotnet-aspnet-cjk:10.0 AS base
 WORKDIR /app
 EXPOSE 8080
 USER $APP_UID

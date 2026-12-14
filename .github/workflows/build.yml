@@ -1,4 +1,4 @@
-name: build-base-image
+﻿name: build-base-image
 
 # 手动触发：基础镜像极少变动，不随推送自动构建（与各业务仓口径一致，避免占用额度）。
 # 使用时在 Actions 页面 Run workflow，输入新 tag。
@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: '镜像 tag（如 10.0-r1）。升级 .NET 或字体时递增，不要覆盖旧 tag'
+        description: '镜像 tag（默认 10.0）。升级 .NET 或字体时用新 tag（如 10.0.1），不要覆盖旧 tag'
         required: true
-        default: '10.0-r1'
+        default: '10.0'
 
 permissions:
   contents: read
